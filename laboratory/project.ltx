@@ -1,0 +1,363 @@
+\documentclass{article}
+\usepackage[14pt]{extsizes}
+\usepackage[left=2cm,right=1.5cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{nicefrac}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath}
+\usepackage{makecell} 
+\usepackage{tabularx}
+\usepackage{amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage[parentracker=true,
+backend=biber,
+autolang=other,
+citestyle=gost-numeric,
+hyperref=auto,
+defernumbers=true,
+bibstyle=gost-numeric,
+]{biblatex}
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\graphicspath{{figures/}}
+\addbibresource{bibliography.bib}
+
+\begin{document}
+\begin{titlepage}
+\centering
+
+МИНИСТЕРСТВО ОБРАЗОВАНИЯ И НАУКИ РФ
+
+{ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ АВТОНОМНОЕ ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ ВЫСШЕГО ПРОФЕССИОНАЛЬНОГО ОБРАЗОВАНИЯ}
+
+\textbf{«КАЗАНСКИЙ (ПРИВОЛЖСКИЙ) ФЕДЕРАЛЬНЫЙ УНИВЕРСИТЕТ»}
+
+{ИНСТИТУТ ФИЗИКИ}
+
+{КАФЕДРА ВЫЧИСЛИТЕЛЬНОЙ ФИЗИКИ}
+
+Специальность: 03.03.02 - «Физика»
+
+\vspace{3cm}
+
+\Large {ЛАБОРАТОРНАЯ РАБОТА №214}
+
+\vspace{0.5cm}
+
+\textbf{«Измерение отношения изобарной теплоемкости к изохорной для различных газов методом механического резонанса»}
+
+\vspace{2cm}
+
+\begin{flushright}
+\begin{tabular}{rl}
+Выполнили: &Ф. Ф. Хасанов \\ 
+&М.А.~Опарин\\
+Группа: &06-511
+\end{tabular}
+\end{flushright}
+
+\vspace{1cm}
+
+\begin{flushright}
+\begin{tabular}{rl}
+Дата: & 16.07.2026
+\end{tabular}
+\end{flushright}
+
+\vfill
+
+Казань -- 2026
+
+\end{titlepage}
+
+\tableofcontents
+\thispagestyle{empty}
+\newpage
+
+\setcounter{page}{3}
+\section{Цель работы}
+Измерение постоянной Пуассона:
+\[
+\gamma = \frac{C_P}{C_V}
+\]
+
+\section{Задачи работы}
+\begin{enumerate}
+\item Наблюдение механического резонанса газов
+\item Определение постоянной Пуассона резонансным методом
+\item Определение количества степеней свободы молекул предоставленных для изучения газов
+\end{enumerate}
+
+\section{Экспериментальная установка}
+\begin{itemize}
+\item[\checkmark] Установка для изучения механического резонанса газов
+\item[\checkmark] Многофункциональный измеритель
+\item[\checkmark] Генератор электронных сигналов различной формы (см. рис.~\ref{fig:pic2})
+\item[\checkmark] V-образный штатив
+\item[\checkmark] Соединительные провода
+\item[\checkmark] Стеклянная трубка, $D = \SI{14}{\milli\meter}$, $H = \SI{535}{\milli\meter}$
+\item[\checkmark] Магнитный груз, $m = \SI{8.80 \pm 0.26}{\gram}$, $d = \SI{20}{\milli\meter}$
+\end{itemize}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{pic1}
+\caption{Общий вид установки}
+\label{fig:pic1}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{pic2}
+\caption{Измеритель частоты (1) и генератор электрических сигналов (2)}
+\label{fig:pic2}
+\end{figure}
+
+\section{Теоретическая часть}
+\begin{itemize}
+\item Первое начало термодинамики:
+\begin{equation}
+\delta Q = dU + \delta A,
+\label{eq:firstlt}
+\end{equation}
+где $\delta Q$ -- порция теплоты, подведенная к системе,
+$\delta A = P dV$ -- работа, совершенная системой,
+dU -- изменение внутренней энергии системы.
+
+\item Уравнение состояния идеального газа:
+\begin{equation}
+P V = R T
+\label{eq:ig}
+\end{equation}
+
+\item Теплоемкостью тела $C$ называют отношение бесконечно малого количества тепла $\delta Q$, полученного телом, к соответствующему приращению $dT$ его температуры:
+\begin{equation}
+C = \frac{\delta Q}{dT}
+\label{eq:capacity}
+\end{equation}
+\item Удельная теплоемкость:
+\begin{equation}
+c_m = \frac{1}{m} \frac{\delta Q}{dT}
+\label{eq:spec_capacity}
+\end{equation}
+\item Молярная теплоемкость:
+\begin{equation}
+C_\nu = \frac{1}{\nu} \frac{\delta Q}{dT}
+\label{eq:molar_capacity}
+\end{equation}
+\item Теплоемкость при постоянном объеме:
+\begin{equation}
+C_V = (\frac{\delta Q}{dT})_V = (\frac{\partial U}{\partial T})_V
+\label{eq:v_capacity}
+\end{equation}
+Для идеального газа также справедливо:
+\begin{equation}
+C_V = \frac{dU}{dT},
+\label{eq:v_capacity_ig}
+\end{equation}
+следовательно:
+\begin{equation}
+dU = C_V dT
+\label{eq:du_ig}
+\end{equation}
+\item Теплоемкость при постоянном давлении:
+\begin{equation}
+C_P = (\frac{\delta Q}{dT})_P = (\frac{\partial H}{\partial T})_P
+\label{eq:p_capacity}
+\end{equation}
+\item Уравнение Роберта-Майера:
+\begin{equation}
+C_P - C_V = R
+\label{eq:rm}
+\end{equation}
+\item Уравнение адиабаты (Пуассона):
+\begin{equation}
+P V^\gamma = \mathrm{const},
+\label{eq:poisson}
+\end{equation}
+где
+$\gamma = \frac{i + 2}{i}$ -- постоянная Пуассона, а
+$i$ -- число степеней свободы.
+\end{itemize}
+
+\subsection{Уравнение Роберта-Майера (вывод):}
+Рассмотрим изобарный процесс и запишем уравнение ~\eqref{eq:firstlt} с учетом ~\eqref{eq:du_ig}:
+\begin{equation}
+\delta Q = C_V dT + P dV
+\label{eq:firstlt_ig}
+\end{equation}
+
+Продифференцируем уравнение ~\eqref{eq:ig} с учетом того, что $P = \mathrm{const}$:
+\begin{equation}
+P dV = R dT
+\label{eq:diff_ig_p}
+\end{equation}
+
+Подставим выражение ~\eqref{eq:diff_ig_p} в ~\eqref{eq:firstlt_ig}:
+\begin{equation}
+\delta Q = C_V dT + R dT = (C_V + R) dT
+\label{eq:almost_rm}
+\end{equation}
+
+Разделив обе части уравнения ~\eqref{eq:almost_rm} на dT и учитывая ~\eqref{eq:p_capacity} получим уравнение Роберта-Майера ~\eqref{eq:rm}
+
+\subsection{Уравнение адиабаты (вывод):}
+Запишем уравнение ~\eqref{eq:firstlt_ig}, учитывая, что адиабатическим называется процесс, в при котором отсутствует теплообмен с окружающей средой, т.е. $\delta Q = 0$:
+\begin{equation}
+0 = C_V dT + P dV
+\label{eq:first_lt_s}
+\end{equation}
+
+Возьмем полный дифференциал от уравнения ~\eqref{eq:ig}, выразим $dT$ и подставим в уравнение ~\eqref{eq:first_lt_s}:
+\begin{align}
+&P dV + V dP = R dT \\
+&C_V(P dV + V dP) = -R P dV
+\end{align}
+
+Разделим полученное выражение на $PV$, и используем уравнение ~\eqref{eq:rm}:
+\begin{equation}
+\frac{dP}{P} + \frac{C_P}{C_V} \frac{dV}{V} = 0
+\end{equation}
+
+Проинтегрируем данное выражение и обозначим $\frac{C_P}{C_V} = \gamma$:
+\begin{equation}
+\ln p + \gamma \ln V = \mathrm{const}
+\end{equation}
+
+Потенцируя данное выражение получаем уравнение (2).
+
+\subsection{Вывод рабочей формулы:}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{pic3}
+\caption{Пояснение к формуле для вычисления $\gamma$}
+\label{fig:pic3}
+\end{figure}
+
+Стеклянная цилиндрическая трубка делится магнитным грузом на 2 части.
+
+Пусть $P_{01}$ и $P_{02}$ -- равновесное давление в нижней и верхней частях соответственно, а $h_1$ и $h_2$ -- соответствующие высоты, причем $h_1 + h_2 + d = H$, где $L$ -- длина трубки.
+Заметим, что в состоянии равновесия:
+\begin{equation}
+(P_{01} - P_{02}) S - mg = 0
+\end{equation}
+
+Под действием переменного магнитного поля катушки, магнитный груз совершает малые колебания. Колебания происходят достаточно быстро по сравнению со скоростью теплообмена, а значит можно считать, что процесс адиабатический.
+
+Возьмем дифференциал от уравнения~\eqref{eq:poisson}:
+\begin{align}
+& dP V^\gamma + p \gamma V^{\gamma - 1} dV = 0 \\
+& (\frac{\partial p}{\partial V})_S = -\frac{\gamma p V ^ {\gamma - 1}}{V ^ \gamma} = -\frac{\gamma P}{V}
+\end{align}
+
+Учитывая тот факт, что колебания малые, разложим давления в нижней и верхней частях трубки в  ряд Тейлора, оставив только линейные члены:
+\begin{align}
+&P_1 \approx P_{01} + (\frac{\partial p}{\partial V})_S \Delta V \\
+&P_2 \approx P_{02} - (\frac{\partial p}{\partial V})_S \Delta V
+\end{align}
+
+Запишем второй закон Ньютона для магнитного груза:
+\begin{equation}
+\begin{split}
+m \ddot{x} &= P_1 S - P_2 S - mg = \\
+&= [(P_{10} - P_{20}) - \gamma (P_1 \frac{\Delta V}{V_1} + P_2 \frac{\Delta V}{V_2})] S - mg = \\
+&= -\gamma \Delta V S (\frac{P_1}{V_1} + \frac{P_2}{V_2}) = \\
+&= -\gamma x S (\frac{P_1}{h_1} + \frac{P_2}{h_2}) = \\
+&= -\gamma S P \frac{h_1 - h_2}{h_1 h_2} x
+\end{split}
+\end{equation}
+
+Здесь было применено приближение: $P_1 \approx P_2 \approx P$, где $P = \SI{101325}{\pascal}$ -- атмосферное давление.
+
+Получаем уравнение малых колебаний:
+\begin{equation}
+\ddot{x} + \frac{\gamma S P}{m} \frac{h_1 - h_2}{h_1 h_2} x = 0,
+\end{equation}
+где частота колебаний равна:
+\begin{equation}
+\omega^2 =  \frac{\gamma S P}{m} \frac{h_1 - h_2}{h_1 h_2} = 4 \pi^2 \nu^2
+\end{equation}
+
+Обозначив $h_1 = h$, получим, что $h_2 = H - d - h$. Тогда:
+\begin{equation}
+\nu^2 =  \frac{\gamma S P (H - d)}{4 \pi ^2 m} \frac{1}{h (H - d - h)}
+\end{equation}
+
+На графике $\nu^2$ -- $\frac{1}{h (H - d - h)}$ угловой коэффициент будет равен:
+\begin{equation}
+\tan \alpha =  \frac{\gamma S P (H - d)}{4 \pi ^2 m},
+\end{equation}
+что позволяет экспериментально определить постоянную адиабаты:
+\begin{equation}
+\gamma  =  \frac{4 \pi ^2 m}{S P (H - d)} \tan \alpha
+\label{eq:main}
+\end{equation}
+
+
+\section{Ход работы}
+\begin{enumerate}
+\item Включили питание электромагнита, установив напряжение $\SI{3}{\volt}$ (прибор 2, ручка A), а переключатель B в положение "$\times 10$";
+\item С помощью кнопки "mode" на приборе 1, выбрали измерения в $\SI{}{\Hz}$;
+\item Открыли краны на стеклянной трубке;
+\item Ослабили крепежный винт A на V-образном штативе и осторожно вынули из него металлический стержень, на котором закреплен стеклянная трубка\cite{ricoeur:ki};
+\item Аккуратно повернули стержень так, чтобы грузик опустился в её конец;
+\item Ослабив крепежный винт B, сдвинули электромагнит к грузику и и затянули винт B; 
+\item Закрыли краны на стеклянной трубке;
+\item Установили металлический стержень с трубкой на V-образный штатив тк, чтобы электромагнит с грузиком находились в верхнем положении, и затянули винт A;
+\item Плавно меняя частоту вынужденных колебаний (прибор 2, ручка C), нашли положение ручки, когда колебания максимальны;
+\item Записали показания частоты $\nu$ и расстояние от верха трубки до грузика $h$, когда он находится в положении равновесия при колебаниях\cite{w62z-1hxg};
+\item Определили цену деления шкалы на трубке с помощью линейки;
+\item По мере движения грузика вниз, перемещали за ним электромагнит, ослабив крепежный винт B и определили новые значения резонансных частот. Полученные значения $\nu$ и $h$ занесли в табл.~\ref{tab:air};
+\item Построили график $\nu^2$ -- $\frac{1}{h (H - d - h)}$ (рис.~\ref{fig:graph1});
+\item Методом наименьших квадратов получили угловой коэффициент и его погрешность с помощью формулы~\eqref{eq:main};
+\item Заполнив трубку углекислым газом, повторили пункты (1-14), заполнили табл.~\ref{tab:co2} и построили график $\nu^2$ -- $\frac{1}{h (H - d - h)}$ (рис.~\ref{fig:graph2}).
+\end{enumerate}
+
+\section{Результаты и обработка данных}
+\subsection{Воздух}
+\begin{table}[H]
+\centering
+\caption{Результаты измерений}
+\label{tab:air}
+\include{tables/table1}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{graph1}
+\caption{Зависимость $\nu^2=f\!\left(\dfrac{1}{h(H-d-h)}\right)$ для воздуха.}
+\label{fig:graph1}
+\end{figure}
+\input{results/results1}
+\subsection{Углекислый газ}
+\begin{table}[H]
+\centering
+\caption{Результаты измерений}
+\label{tab:co2}
+\include{tables/table2}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{graph2}
+\caption{Зависимость $\nu^2=f\!\left(\dfrac{1}{h(H-d-h)}\right)$ для углекислого газа.}
+\label{fig:graph2}
+\end{figure}
+\input{results/results2}
+
+\section{Вывод}
+В ходе лабораторной работы были определены показатели адиабаты воздуха и углекислого газа резонансным методом. Также были рассчитаны степени свободы для данных газов\cite{lakatos:do}:
+
+\paragraph{Воздух:}
+\input{results/results1}
+
+\paragraph{Углекислый газ:}
+\input{results/results2}
+
+Доверительные интервалы определены с надежностью $\beta = 0.95$.
+
+\printbibliography
+
+\end{document}
